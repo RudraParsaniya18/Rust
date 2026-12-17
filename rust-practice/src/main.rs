@@ -160,6 +160,8 @@ fn main() {
     for i in 0..=5 {
         println!("i: {}", i);
     }
+    //The range 0..5 includes numbers from 0 to 4, while the range 0..=5 includes numbers from 0 to 5.
+    //break and continue can also be used in for loops to control the flow of iteration.
 }   
 
 fn greet() {
