@@ -75,8 +75,125 @@ fn main() {
     let marks = [90, 80, 70, 60, 50];
     let slice = &marks[1..4]; // This creates a slice of the array
     println!("Slice: {:?}", slice);
+    println!("Slice length: {}", slice.len());
+
     let name = "rudra";
     let slice = &name[0..3]; // This creates a slice of the string
     println!("Slice: {}", slice);
     //[start..end] includes the starting index but excludes the ending index.
+
+    //FUNCTIONS
+    greet();
+    withparameter("rudra");
+    multiparameter(2, 3);
+
+    //returning values from functions
+    let sum = add(5, 10);
+    println!("Sum: {}", sum);
+
+    let sum_without_return = add_withoutreturnkeyword(5, 10);
+    println!("Sum without return keyword: {}", sum_without_return);
+
+    // 1. if-else
+    let age = 22;
+    if age >= 18 {
+        println!("Eligible");
+    } else {
+        println!("Not Eligible");
+    }
+
+    // 2. match
+    let choice = 2;
+    match choice {
+        1 => println!("Add User"),
+        2 => println!("View Users"),
+        3 => println!("Delete User"),
+        _ => println!("Invalid Choice"),
+    }
+    //The underscore (_) is a catch-all pattern that matches any value not explicitly handled by the previous arms.
+
+    // 3. continue
+    println!("Skipping number 3:");
+    for i in 1..=5 {
+        if i == 3 {
+            continue;
+        }
+        println!("{}", i);
+    }
+
+    // 4. break
+    println!("Stopping at 3:");
+    for i in 1..=5 {
+        if i == 4 {
+            break;
+        }
+        println!("{}", i);
+    }
+
+    // 5. return
+    let result = check_student(75);
+    println!("Student Result: {}", result);
+
+    // 6. Labeled loop
+    'outer: for i in 1..=3 {
+        for j in 1..=3 {
+            println!("i: {}, j: {}", i, j);
+
+            if i == 2 && j == 2 {
+                break 'outer;
+            }
+        }
+    }
+
+    //WHILE LOOP
+    let mut count = 0;
+    while count < 5 {
+        println!("Count: {}", count);
+        count += 1;
+    }
+
+    //FOR
+    for i in 0..5 {
+        println!("i: {}", i);
+    }
+
+    for i in 0..=5 {
+        println!("i: {}", i);
+    }
+}   
+
+fn greet() {
+    println!("Hello, world!");
+}
+
+fn withparameter(name: &str) {
+    println!("Hello, {}!", name);
+}
+
+fn multiparameter(a: i32, b: i32){
+    let result = a + b;
+    println!("Addition: {}", result);
+}
+//every function parameter must have an explicitly defined type.
+//A function can accept different parameters with different data types.
+//A Rust function can return one value directly, but that value can be a tuple containing multiple values.
+
+fn add(a: i32, b: i32) -> i32 {
+    let result = a + b;
+    return result;
+}
+
+fn add_withoutreturnkeyword(a: i32, b: i32) -> i32 {
+    a + b // without a semicolon, it is treated as the return value of the function
+}
+
+fn check_student(marks: i32) -> &'static str {
+    if marks < 0 || marks > 100 {
+        return "Invalid Marks";
+    }
+    if marks >= 50 {
+        "Pass"
+    } else {
+        "Fail"
+    }
 }
