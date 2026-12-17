@@ -50,4 +50,33 @@ fn main() {
     let x: i32 = 5;
     let y: f64 = x as f64; // Convert i32 to f64
     println!("Converted value: {}", y);
+
+    //ARRAYS
+    let marks = [90, 80, 70, 60, 50]; //default immutable array, for mutable array use mut keyword before the array name.
+    println!("Marks: {:?}", marks);
+    println!("{}", marks[2]);
+    println!("Total elements: {}", marks.len());
+    //{:?} is used to print the complete array in debug format.
+    let numbers = [10; 3]; // This creates an array of size 3, with all elements initialized to 10.
+    println!("Numbers: {:?}", numbers);
+    //Arrays in Rust have a fixed size, which means that once an array is created, its size cannot be changed.
+
+    //TUPLES
+    let person = ("rudra", 25, 4.56); 
+    //tuples are immutable by default, for mutable tuple use mut keyword before the tuple name.
+    println!("Person: {:?}", person);
+    println!("Person: {}", person.1);
+
+    //destructuring a tuple
+    let (name, age, height) = person;
+    println!("Name: {}, Age: {}, Height: {}", name, age, height);
+
+    //SLICE
+    let marks = [90, 80, 70, 60, 50];
+    let slice = &marks[1..4]; // This creates a slice of the array
+    println!("Slice: {:?}", slice);
+    let name = "rudra";
+    let slice = &name[0..3]; // This creates a slice of the string
+    println!("Slice: {}", slice);
+    //[start..end] includes the starting index but excludes the ending index.
 }
