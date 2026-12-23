@@ -91,6 +91,7 @@ fn main() {
     println!("conatains 30: {}", vec2.contains(&30)); // Checking if the vector contains a specific valuex``
 
 
+
     //STRING and &str
 
     //String is a growable, heap-allocated data structure that represents a sequence of UTF-8 encoded characters.
@@ -106,7 +107,7 @@ fn main() {
 
     //&str is a string slice, which is a reference to a portion of a string. It is immutable and does not own the data it points to.
     let my_str= "Hello Rust"; // &str literal
-
+    print!("&str literal: {}", my_str);
     //main difference between String and &str is that String is owned and mutable, while &str is borrowed and immutable.
 
 
