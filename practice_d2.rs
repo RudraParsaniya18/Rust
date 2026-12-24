@@ -1,4 +1,5 @@
 use std::vec;
+use std::collections::HashMap;
 
 
 fn main() {
@@ -110,8 +111,25 @@ fn main() {
     print!("&str literal: {}", my_str);
     //main difference between String and &str is that String is owned and mutable, while &str is borrowed and immutable.
 
+    
+    //HASHMAP
+    let mut users = HashMap::new();
 
+    users.insert(101, "Rudra");
+    users.insert(102, "Rahul");
+    users.insert(103, "Aman");
 
+    //iterating value using for loop
+    for (id, name) in &users {
+        println!("ID: {}, Name: {}", id, name);
+    }
+    //access a value using key   
+    let user = users.get(&101);
+    println!("{:?}", user);
+    // Updating existing value
+    users.insert(101, "Rahul");
+    //remove an value
+    users.remove(&101);
 }
 
 
