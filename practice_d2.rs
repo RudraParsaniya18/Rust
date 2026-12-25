@@ -132,7 +132,6 @@ fn main() {
     users.remove(&101);
 }
 
-
 // Function accepts an immutable reference
 fn display_city(city: &String) {
     println!("City: {}", city);
