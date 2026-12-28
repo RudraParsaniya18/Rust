@@ -1,7 +1,7 @@
 use std::io;
 
 fn main(){
-    let mut marks = [0.0,5];
+    let mut marks = [0.0;5];
 
     for i in 0..5{
         let mut input = String::new();
@@ -32,7 +32,7 @@ fn main(){
 fn calculate_total(marks: &[f64; 5]) -> f64{
     let mut total = 0.0;
     for mark in marks{
-        total =+ mark;
+        total += mark;
     }
     total
 }
@@ -53,3 +53,4 @@ fn calculate_grade(percentage: f64) -> &'static str {
     } else {
         "F"
     }
+}
