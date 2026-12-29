@@ -20,7 +20,7 @@ fn main(){
     }
 
     let reversed: String = text.chars().rev().collect();
-
+    
     let is_pallindrome = text == reversed;
 
     let word_count = text.split_whitespace().count();
