@@ -1,6 +1,5 @@
 //A trait defines shared behavior that different types can implement.
 //A struct defines what data an object stores. A trait defines what behavior a type supports.
-
 trait Animal {
     fn sound(&self);
 
