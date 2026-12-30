@@ -18,7 +18,7 @@ fn main() {
     }
 
     // Display results
-    println!("First Vector: {:?}", a);
-    println!("Second Vector: {:?}", b);
+    println!("1st Vector: {:?}", a);
+    println!("2nd Vector: {:?}", b);
     println!("Common Elements: {:?}", common);
 }
