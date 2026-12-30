@@ -1,35 +1,29 @@
-use std::collections::HashMap;
-use std::io;
+fn display_name(name: &String) {
+    println!("Name: {}", name);
+}
+
+fn update_name(surname: &mut String) {
+    surname.push_str(" Patel");
+}
 
 fn main() {
-    let mut input = String::new();
 
-    println!("Enter a sentence:");
+    //immutable borrowing 
+    let name = String::from("Rudra");
 
-    io::stdin()
-        .read_line(&mut input)
-        .expect("Failed to read input");
+    let ref1 = &name;
+    let ref2 = &name;
 
-    // Convert sentence to lowercase
-    let sentence = input.trim().to_lowercase();
+    display_name(&name);
 
-    // Create an empty HashMap
-    let mut word_count: HashMap<&str, i32> = HashMap::new();
+    println!("{}", ref1);
+    println!("{}", ref2);
 
-    // Split sentence into words
-    for word in sentence.split_whitespace() {
 
-        // Get the word's count or insert 0 if it doesn't exist
-        let count = word_count.entry(word).or_insert(0);
+    //mutable borrowing
+    let mut surname = String::from("Rudra");
 
-        // Increase the count
-        *count += 1;
-    }
+    update_name(&mut surname);
 
-    // Display word frequencies
-    println!("\n----- Word Frequency -----");
-
-    for (word, count) in &word_count {
-        println!("{}: {}", word, count);
-    }
+    println!("{}", surname);
 }

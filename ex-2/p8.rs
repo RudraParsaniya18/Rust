@@ -1,23 +1,35 @@
+use std::collections::HashMap;
+use std::io;
+
 fn main() {
+    let mut input = String::new();
 
-    let numbers = vec![10, 20, 10, 30, 20, 40, 50, 30];
+    println!("Enter a sentence:");
 
-    // Vector to store unique numbers
-    let mut unique_numbers = Vec::new();
+    io::stdin()
+        .read_line(&mut input)
+        .expect("Failed to read input");
 
-    // Check every number
-    for num in &numbers {
+    // Convert sentence to lowercase
+    let sentence = input.trim().to_lowercase();
 
-        // Check if number already exists
-        if !unique_numbers.contains(num) {
+    // Create an empty HashMap
+    let mut word_count: HashMap<&str, i32> = HashMap::new();
 
-            // Add number if it is not present
-            unique_numbers.push(*num);
-        }
+    // Split sentence into words
+    for word in sentence.split_whitespace() {
+
+        // Get the word's count or insert 0 if it doesn't exist
+        let count = word_count.entry(word).or_insert(0);
+
+        // Increase the count
+        *count += 1;
     }
 
-    // Display results
-    println!("Original Vector: {:?}", numbers);
+    // Display word frequencies
+    println!("\n----- Word Frequency -----");
 
-    println!("Vector without duplicates: {:?}", unique_numbers);
+    for (word, count) in &word_count {
+        println!("{}: {}", word, count);
+    }
 }
