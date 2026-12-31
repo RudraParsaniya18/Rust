@@ -1,4 +1,4 @@
-//A Struct (Structure) is used to group multiple related values having different data typr into one.
+//A Struct (Structure) is used to group multiple related values having different data type into one.
 //Define a struct named User
 struct User {
     name: String,
