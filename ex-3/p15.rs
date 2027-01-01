@@ -18,7 +18,7 @@ fn print_search(users: &[User], id: u32) {
         }
         None => println!("User with ID {} does not exist.", id),
     }
-}
+} 
 
 fn main(){
     let users = vec![
